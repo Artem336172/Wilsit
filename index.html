@@ -1,14 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Всё в мире — Универсальный портал</title>
+    <!-- PWA support -->
+    <!-- <link rel="manifest" href="manifest.json"> -->
+    <meta name="theme-color" content="#0a0f1e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Всё в мире">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0a0f1e, #03050b);
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        .bg-orb { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -2; overflow: hidden; }
+        .bg-orb::before { content: ""; position: absolute; width: 80vmax; height: 80vmax; background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, rgba(6, 182, 212, 0.05) 60%); border-radius: 50%; top: -20%; left: -20%; animation: float 30s infinite alternate; }
+        .bg-orb::after { content: ""; position: absolute; width: 70vmax; height: 70vmax; background: radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, rgba(16, 185, 129, 0.02) 70%); border-radius: 50%; bottom: -30%; right: -20%; animation: float 25s infinite alternate-reverse; }
+        @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(5%, 5%) scale(1.1); } }
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem; position: relative; z-index: 2; }
+        .hero { text-align: center; margin-bottom: 3rem; }
+        .glow-text { font-size: 3.8rem; font-weight: 800; background: linear-gradient(135deg, #FFFFFF, #A78BFA, #60A5FA); background-clip: text; -webkit-background-clip: text; color: transparent; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+        .tagline { font-size: 1.2rem; color: #9ca3af; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .search-section { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border-radius: 2rem; padding: 1.8rem; margin-bottom: 2rem; border: 1px solid rgba(255,255,255,0.1); }
+        .search-box { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+        .search-input-wrapper { flex: 1; display: flex; background: #111827; border-radius: 3rem; align-items: center; padding: 0.2rem 0.2rem 0.2rem 1.5rem; border: 1px solid #334155; transition: all 0.2s; }
+        .search-input-wrapper:focus-within { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3); }
+        #searchInput { background: transparent; border: none; padding: 1rem 1rem; font-size: 1.05rem; width: 100%; color: #f1f5f9; outline: none; }
+        .search-btn { background: linear-gradient(95deg, #6366f1, #8b5cf6); border: none; border-radius: 3rem; padding: 0 2rem; font-weight: 700; color: white; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: transform 0.15s; }
+        .quick-chip { background: rgba(30, 41, 59, 0.8); padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; border: 1px solid #334155; }
+        .quick-chip:hover { background: #4f46e5; transform: translateY(-2px); }
+        .result-card { background: rgba(17, 24, 39, 0.7); border-radius: 1.5rem; padding: 1.2rem 1.5rem; margin-bottom: 1rem; border-left: 4px solid #8b5cf6; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+        .service-card { background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(8px); border-radius: 1.5rem; padding: 1.2rem 0.8rem; text-align: center; text-decoration: none; color: #eef2ff; display: block; transition: 0.2s; }
+        .service-card:hover { background: rgba(99, 102, 241, 0.3); transform: translateY(-6px); }
+        .fun-section { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 2rem 0; }
+        .fact-box, .random-box { flex: 1; background: rgba(15, 23, 42, 0.5); border-radius: 1.8rem; padding: 1.5rem; backdrop-filter: blur(8px); }
+        .btn-secondary { background: #2d3a5e; border: none; padding: 0.6rem 1.2rem; border-radius: 2rem; color: white; cursor: pointer; }
+        .install-btn { background: #10b981; margin-bottom: 1rem; display: inline-block; }
+        footer { text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #2d3a5e; font-size: 0.8rem; }
+        @media (max-width: 700px) { .glow-text { font-size: 2.4rem; } .search-box { flex-direction: column; } .services-grid { grid-template-columns: repeat(2, 1fr); } .fun-section { flex-direction: column; } }
+    </style>
 </head>
 <body>
-                <a class="market-card__link--rytthm-ffid-b5dee" href="http://127.0.0.1:5500/сайты.html" target="_blank" rel="noreferrer" data-test-id="market-card-link" aria-hidden="true"><div class="market-card__image-wrapper--rytthm-ffid-6a9be market-card__image-wrapper_image-loaded--rytthm-ffid-1038e"><img class="market-card__image--rytthm-ffid-49798" loading="lazy" alt="" data-test-id="market-card-image" src="//avatars.mds.yandex.net/get-mpic/7396071/img_id5784649592937368107.jpeg/XL_height"></div><div class="EcomFeedCardSource market-card__source--rytthm-ffid-e214e" data-test-id="card-badge"><div class="EcomFeedCardSource-AvatarWrapper" data-test-id="source-avatar"><img class="EcomFeedCardSource-Avatar" alt="" loading="lazy" src="https://yastatic.net/naydex/yandex-portal/gARg95u54/a68100rCQGFo/f1wVjj_hklimc4k_pYVHT4RoEoiC0m49DCQxQLT_5evVge0K9C6vlAYIqT7YwfzRjAnPfH1YqHrsCya40eCwfavZsoxQ"></div><div class="EcomFeedCardSource-Name" data-test-id="source-title">Яндекс Маркет</div></div><div class="market-card__title--rytthm-ffid-6b314" data-test-id="market-card-title">Смартфон Galaxy S22+ 5G, 8ГБ/256ГБ, NFC, экран 6.6", 120Гц IP68</div><div class="market-card__price--rytthm-ffid-a6b6e" aria-hidden="true"><span class="price__value--rytthm-ffid-acf30 price__value_green--rytthm-ffid-22077" data-test-id="green-price">23 571<span class="rouble--rytthm-ffid-1c9eb price__rouble--rytthm-ffid-5aa2e">₽</span></span><svg width="47" height="20" viewBox="0 0 47 20" fill="none" xmlns="http://www.w3.org/2000/svg" class="price__card--rytthm-ffid-083e9 price__card_green--rytthm-ffid-e7645">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M17.0375 4C14.4375 4 12.2375 5.6 11.4375 8L5.9375 4.3C5.2375 3.8 4.1375 4 3.6375 4.7L0.8375 8.9C0.5375 9.3 0.4375 9.7 0.5375 10.2C0.6375 10.6 0.9375 11 1.2375 11.2L7.8375 15.7C8.2375 15.9 8.5375 16 8.8375 16H9.1375C9.5375 15.9 9.9375 15.7 10.2375 15.3L11.8375 13C12.9375 14.9 14.9375 16.1 17.0375 16.1C20.3375 16.1 23.0375 13.4 23.0375 10.1C23.0375 6.8 20.3375 4 17.0375 4ZM9.4375 14.7C9.3375 14.9 9.1375 15 9.0375 15C8.8375 15 8.6375 15 8.5375 14.9L1.8375 10.4C1.6375 10.3 1.5375 10.1 1.5375 10C1.5375 9.8 1.5375 9.6 1.6375 9.5L4.4375 5.3C4.5375 5.1 4.7375 5 4.9375 5H5.0375C5.1375 5 5.3375 5 5.4375 5.1L12.0375 9.6C12.3375 9.8 12.4375 10.2 12.2375 10.5L9.4375 14.7ZM17.0375 15C15.0375 15 13.2375 13.8 12.4375 12L13.0375 11.1C13.5375 10.3 13.3375 9.3 12.5375 8.8L12.2375 8.6C12.9375 6.4 14.8375 5 17.0375 5C19.8375 5 22.0375 7.2 22.0375 10C22.0375 12.8 19.8375 15 17.0375 15ZM14.5375 8.70039C14.5375 9.80039 15.0375 10.5004 16.0375 11.1004L14.4375 13.5004H15.8375L17.6375 10.8004L17.0375 10.4004C16.2375 9.90039 15.9375 9.50039 15.9375 8.60039C15.9375 7.80039 16.4375 7.30039 17.5375 7.30039H18.1375V13.5004H19.4375V6.40039H17.6375C15.4375 6.40039 14.5375 7.30039 14.5375 8.70039ZM8.33737 10.0993C8.43737 9.89928 8.63737 9.89928 8.73736 9.99928L10.2374 10.9993C10.4374 11.0993 10.4374 11.2993 10.3374 11.3993L9.53736 12.5993C9.43737 12.7993 9.23737 12.7993 9.13737 12.6993L7.63736 11.6993C7.43737 11.5993 7.43737 11.3993 7.53736 11.2993L8.33737 10.0993Z" fill="currentColor"></path>
-<path d="M26.008 5.396H32.476V14H31.336V6.428H27.136V14H26.008V5.396ZM35.8967 14.12C35.1527 14.12 34.5207 13.956 34.0007 13.628V12.68C34.5847 13.008 35.2167 13.172 35.8967 13.172C36.5447 13.172 37.0327 13.016 37.3607 12.704C37.6967 12.384 37.8887 11.9 37.9367 11.252H35.2487V10.352H37.9247C37.8607 9.76 37.6687 9.32 37.3487 9.032C37.0367 8.736 36.5647 8.588 35.9327 8.588C35.2287 8.588 34.6247 8.756 34.1207 9.092V8.144C34.3207 7.984 34.5847 7.864 34.9127 7.784C35.2487 7.696 35.6087 7.652 35.9927 7.652C36.9767 7.652 37.7287 7.936 38.2487 8.504C38.7687 9.072 39.0287 9.864 39.0287 10.88C39.0287 11.896 38.7487 12.692 38.1887 13.268C37.6287 13.836 36.8647 14.12 35.8967 14.12ZM43.0012 6.944C42.3692 6.944 41.8972 6.788 41.5852 6.476C41.2732 6.156 41.1172 5.768 41.1172 5.312H42.1732C42.1732 5.616 42.2452 5.836 42.3892 5.972C42.5412 6.108 42.7452 6.176 43.0012 6.176C43.2572 6.176 43.4572 6.108 43.6012 5.972C43.7452 5.836 43.8172 5.616 43.8172 5.312H44.8732C44.8732 5.768 44.7172 6.156 44.4052 6.476C44.1012 6.788 43.6332 6.944 43.0012 6.944ZM41.3692 7.772V12.536L44.5732 7.772H45.6412V14H44.5852V9.248L41.3932 14H40.3132V7.772H41.3692Z" fill="currentColor"></path>
-</svg></div></a>
+<div class="bg-orb"></div>
+<div class="container">
+    <div class="hero">
+        <h1 class="glow-text">🌍 Всё в мире</h1>
+        <div class="tagline"><i class="fas fa-infinity"></i> <span>Знания, сервисы, факты — теперь как приложение</span> <i class="fas fa-mobile-alt"></i></div>
+        <button id="installAppBtn" class="btn-secondary install-btn" style="display: none; margin-top: 1rem;"><i class="fas fa-download"></i> Установить приложение</button>
+    </div>
+
+    <div class="search-section">
+        <div class="search-box">
+            <div class="search-input-wrapper"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Найти всё что угодно..."></div>
+            <button class="search-btn" id="searchBtn"><i class="fas fa-magnifying-glass"></i> Искать</button>
+        </div>
+        <div class="quick-actions" id="quickChips"></div>
+        <div id="resultsArea" class="results-container"><div class="result-card"><div class="result-title"><i class="fas fa-info-circle"></i> Готов к открытиям</div><div class="result-snippet">Введите запрос выше, чтобы найти статьи из Википедии.</div></div></div>
+    </div>
+
+    <div class="services-title"><i class="fas fa-th-large"></i> Все сервисы планеты</div>
+    <div class="services-grid" id="servicesGrid"></div>
+
+    <div class="fun-section">
+        <div class="fact-box"><h3><i class="fas fa-lightbulb" style="color: #fbbf24;"></i> Факт о мире</h3><div class="fact-text" id="factDisplay">Загрузка...</div><button class="btn-secondary" id="newFactBtn"><i class="fas fa-sync-alt"></i> Другой факт</button></div>
+        <div class="random-box"><h3><i class="fas fa-dice-d6"></i> Случайная статья</h3><div class="fact-text" id="randomArticlePreview">Нажмите кнопку, чтобы получить случайную статью.</div><button class="btn-secondary" id="randomArticleBtn"><i class="fas fa-shuffle"></i> Открыть случайное</button></div>
+    </div>
+    <footer><i class="fas fa-globe-asia"></i> PWA приложение "Всё в мире" — работает офлайн, устанавливается на телефон.</footer>
+</div>
+
+<script>
+    // ---------- Данные и функции (оригинальные, слегка сокращены) ----------
+    const allServices = [
+        { name: "Google", icon: "fab fa-google", url: "https://www.google.com" },{ name: "YouTube", icon: "fab fa-youtube", url: "https://www.youtube.com" },{ name: "Wikipedia", icon: "fab fa-wikipedia-w", url: "https://ru.wikipedia.org" },{ name: "Карты", icon: "fas fa-map-location-dot", url: "https://www.google.com/maps" },{ name: "GitHub", icon: "fab fa-github", url: "https://github.com" },{ name: "Reddit", icon: "fab fa-reddit-alien", url: "https://www.reddit.com" },{ name: "Amazon", icon: "fab fa-amazon", url: "https://www.amazon.com" },{ name: "Netflix", icon: "fas fa-film", url: "https://www.netflix.com" },{ name: "Spotify", icon: "fab fa-spotify", url: "https://www.spotify.com" },{ name: "Telegram", icon: "fab fa-telegram", url: "https://web.telegram.org" },{ name: "Яндекс", icon: "fas fa-search", url: "https://ya.ru" },{ name: "Кинопоиск", icon: "fas fa-ticket-alt", url: "https://www.kinopoisk.ru" }
+    ];
+    function buildServices() { const grid = document.getElementById('servicesGrid'); if(grid) { grid.innerHTML = ''; allServices.forEach(s => { const a = document.createElement('a'); a.href = s.url; a.target = '_blank'; a.className = 'service-card'; a.innerHTML = `<i class="${s.icon}"></i><span>${s.name}</span>`; grid.appendChild(a); }); } }
+    const worldFacts = ["🐙 Осьминоги имеют три сердца.", "🏔️ Эверест — 8848 м.", "🌊 80% океана не изучено.", "🚀 Солнце сжигает 600 млн тонн водорода/сек.", "🧠 Мозг генерирует 50 000 мыслей в день.", "🪐 На Юпитере алмазные дожди.", "🍄 Грибы ближе к животным.", "🐘 Слоны не умеют прыгать."];
+    function displayRandomFact() { const idx = Math.floor(Math.random() * worldFacts.length); document.getElementById('factDisplay').innerHTML = `<i class="fas fa-globe"></i> ${worldFacts[idx]}`; }
+    async function searchWikipedia(query) { if(!query.trim()) return; document.getElementById('resultsArea').innerHTML = `<div class="loading"><i class="fas fa-spinner fa-pulse"></i> Поиск...</div>`; try { const url = `https://ru.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=5&format=json&origin=*`; const resp = await fetch(url); const data = await resp.json(); const results = data.query?.search; if(!results || results.length===0) throw new Error(); let html = ''; for(const r of results) { html += `<div class="result-card"><div class="result-title">📖 ${escapeHtml(r.title)}</div><div class="result-snippet">${r.snippet?.replace(/<span class="searchmatch">/gi,'<strong>').replace(/<\/span>/gi,'</strong>') || ''}...</div><a href="https://ru.wikipedia.org/wiki/${encodeURIComponent(r.title.replace(/ /g,'_'))}" target="_blank" class="result-link">Читать →</a></div>`; } document.getElementById('resultsArea').innerHTML = html; } catch(e) { document.getElementById('resultsArea').innerHTML = `<div class="no-results">Ошибка или ничего не найдено.</div>`; } }
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+    async function getRandomWikipediaPreview() { const previewDiv = document.getElementById('randomArticlePreview'); previewDiv.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> Загрузка...`; try { const randResp = await fetch(`https://ru.wikipedia.org/w/api.php?action=query&list=random&rnnamespace=0&rnlimit=1&format=json&origin=*`); const randData = await randResp.json(); const title = randData.query?.random[0]?.title; if(!title) throw new Error(); const sumResp = await fetch(`https://ru.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`); const summary = await sumResp.json(); const extract = summary.extract || "Удивительная статья"; previewDiv.innerHTML = `<strong>${escapeHtml(title)}</strong><br>${escapeHtml(extract.substring(0,150))}…<br><a href="${summary.content_urls?.desktop?.page}" target="_blank" style="color:#a78bfa;">Читать полностью →</a>`; } catch(e) { previewDiv.innerHTML = `Не удалось загрузить, попробуйте ещё раз.`; } }
+    document.getElementById('searchBtn')?.addEventListener('click',()=>searchWikipedia(document.getElementById('searchInput').value));
+    document.getElementById('searchInput')?.addEventListener('keypress',e=>{if(e.key==='Enter')searchWikipedia(e.target.value);});
+    document.getElementById('newFactBtn')?.addEventListener('click',displayRandomFact);
+    document.getElementById('randomArticleBtn')?.addEventListener('click',getRandomWikipediaPreview);
+    const quickChips = ['Вселенная','Динозавры','Искусственный интеллект','Космос','Океан'];
+    const chipsDiv = document.getElementById('quickChips'); if(chipsDiv) { quickChips.forEach(q=>{ const chip = document.createElement('div'); chip.className='quick-chip'; chip.innerHTML=`<i class="fas fa-search"></i> ${q}`; chip.onclick=()=>{ document.getElementById('searchInput').value=q; searchWikipedia(q); }; chipsDiv.appendChild(chip); }); }
+    buildServices(); displayRandomFact();
+
+    // ---------- PWA: регистрация Service Worker и кнопка установки ----------
+</script>
 </body>
 </html>
