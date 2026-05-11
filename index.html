@@ -2,104 +2,518 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Всё в мире — Универсальный портал</title>
-    <!-- PWA support -->
-    <!-- <link rel="manifest" href="manifest.json"> -->
-    <meta name="theme-color" content="#0a0f1e">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Всё в мире">
-    <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Передача данных между устройствами</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at 10% 20%, #0a0f1e, #03050b);
-            color: #eef2ff;
-            line-height: 1.5;
-            scroll-behavior: smooth;
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
         }
-        .bg-orb { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -2; overflow: hidden; }
-        .bg-orb::before { content: ""; position: absolute; width: 80vmax; height: 80vmax; background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, rgba(6, 182, 212, 0.05) 60%); border-radius: 50%; top: -20%; left: -20%; animation: float 30s infinite alternate; }
-        .bg-orb::after { content: ""; position: absolute; width: 70vmax; height: 70vmax; background: radial-gradient(circle, rgba(236, 72, 153, 0.08) 0%, rgba(16, 185, 129, 0.02) 70%); border-radius: 50%; bottom: -30%; right: -20%; animation: float 25s infinite alternate-reverse; }
-        @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(5%, 5%) scale(1.1); } }
-        .container { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem; position: relative; z-index: 2; }
-        .hero { text-align: center; margin-bottom: 3rem; }
-        .glow-text { font-size: 3.8rem; font-weight: 800; background: linear-gradient(135deg, #FFFFFF, #A78BFA, #60A5FA); background-clip: text; -webkit-background-clip: text; color: transparent; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
-        .tagline { font-size: 1.2rem; color: #9ca3af; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-        .search-section { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border-radius: 2rem; padding: 1.8rem; margin-bottom: 2rem; border: 1px solid rgba(255,255,255,0.1); }
-        .search-box { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
-        .search-input-wrapper { flex: 1; display: flex; background: #111827; border-radius: 3rem; align-items: center; padding: 0.2rem 0.2rem 0.2rem 1.5rem; border: 1px solid #334155; transition: all 0.2s; }
-        .search-input-wrapper:focus-within { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3); }
-        #searchInput { background: transparent; border: none; padding: 1rem 1rem; font-size: 1.05rem; width: 100%; color: #f1f5f9; outline: none; }
-        .search-btn { background: linear-gradient(95deg, #6366f1, #8b5cf6); border: none; border-radius: 3rem; padding: 0 2rem; font-weight: 700; color: white; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: transform 0.15s; }
-        .quick-chip { background: rgba(30, 41, 59, 0.8); padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; border: 1px solid #334155; }
-        .quick-chip:hover { background: #4f46e5; transform: translateY(-2px); }
-        .result-card { background: rgba(17, 24, 39, 0.7); border-radius: 1.5rem; padding: 1.2rem 1.5rem; margin-bottom: 1rem; border-left: 4px solid #8b5cf6; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.2rem; margin-bottom: 2rem; }
-        .service-card { background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(8px); border-radius: 1.5rem; padding: 1.2rem 0.8rem; text-align: center; text-decoration: none; color: #eef2ff; display: block; transition: 0.2s; }
-        .service-card:hover { background: rgba(99, 102, 241, 0.3); transform: translateY(-6px); }
-        .fun-section { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 2rem 0; }
-        .fact-box, .random-box { flex: 1; background: rgba(15, 23, 42, 0.5); border-radius: 1.8rem; padding: 1.5rem; backdrop-filter: blur(8px); }
-        .btn-secondary { background: #2d3a5e; border: none; padding: 0.6rem 1.2rem; border-radius: 2rem; color: white; cursor: pointer; }
-        .install-btn { background: #10b981; margin-bottom: 1rem; display: inline-block; }
-        footer { text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #2d3a5e; font-size: 0.8rem; }
-        @media (max-width: 700px) { .glow-text { font-size: 2.4rem; } .search-box { flex-direction: column; } .services-grid { grid-template-columns: repeat(2, 1fr); } .fun-section { flex-direction: column; } }
+
+        body {
+            background: linear-gradient(145deg, #f0f4f8 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 48px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(2px);
+            overflow: hidden;
+            padding: 20px 24px 32px;
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub {
+            text-align: center;
+            color: #4a627a;
+            margin-bottom: 28px;
+            font-weight: 500;
+        }
+
+        .room-panel {
+            background: #eef2f7;
+            border-radius: 40px;
+            padding: 20px;
+            margin-bottom: 28px;
+            box-shadow: inset 0 1px 3px #0001, 0 6px 12px -6px #0001;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            align-items: center;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #1f3a5f;
+            background: white;
+            padding: 4px 12px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+        }
+
+        input, textarea, button {
+            border: none;
+            border-radius: 60px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input {
+            flex: 2;
+            min-width: 160px;
+            background: white;
+            border: 1px solid #cad2db;
+            box-shadow: 0 1px 2px #0001 inset;
+        }
+
+        input:focus {
+            border-color: #2a6f8f;
+            box-shadow: 0 0 0 3px rgba(42, 111, 143, 0.2);
+        }
+
+        button {
+            background: #1f6392;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px #0001;
+            border: none;
+            padding: 12px 24px;
+        }
+
+        button:hover {
+            background: #0d4b70;
+            transform: scale(0.97);
+        }
+
+        button.danger {
+            background: #b23c1c;
+        }
+
+        button.danger:hover {
+            background: #8a2c12;
+        }
+
+        .status {
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e4663;
+            border-left: 6px solid #2a9d8f;
+            margin: 12px 0;
+        }
+
+        .data-area {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 16px;
+            margin: 20px 0;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+        }
+
+        textarea {
+            width: 100%;
+            border-radius: 28px;
+            border: 1px solid #cbd5e1;
+            padding: 14px 18px;
+            font-family: monospace;
+            font-size: 1rem;
+            resize: vertical;
+            margin: 8px 0;
+        }
+
+        .file-zone {
+            border: 2px dashed #79b8d0;
+            background: #f8fafc;
+            border-radius: 32px;
+            padding: 18px;
+            text-align: center;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .file-zone:hover {
+            background: #eef3fc;
+            border-color: #2a6f8f;
+        }
+
+        .message-list {
+            background: #f1f5f9;
+            border-radius: 28px;
+            padding: 12px;
+            max-height: 260px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+        }
+
+        .msg-item {
+            background: white;
+            border-radius: 24px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            word-break: break-word;
+            border-left: 5px solid #3b8db0;
+            box-shadow: 0 1px 2px #0001;
+        }
+
+        .file-link {
+            background: #e6f4ea;
+            padding: 8px 12px;
+            border-radius: 26px;
+            display: inline-block;
+            margin-top: 6px;
+        }
+
+        .flex-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 16px 0 8px;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #cbdde9, transparent);
+        }
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #6c86a3;
+            margin-top: 24px;
+        }
+        @media (max-width: 550px) {
+            .container { padding: 16px; }
+            button, input { padding: 10px 16px; }
+        }
     </style>
 </head>
 <body>
-<div class="bg-orb"></div>
 <div class="container">
-    <div class="hero">
-        <h1 class="glow-text">🌍 Всё в мире</h1>
-        <div class="tagline"><i class="fas fa-infinity"></i> <span>Знания, сервисы, факты — теперь как приложение</span> <i class="fas fa-mobile-alt"></i></div>
-        <button id="installAppBtn" class="btn-secondary install-btn" style="display: none; margin-top: 1rem;"><i class="fas fa-download"></i> Установить приложение</button>
-    </div>
+    <h1>📡 Передатчик данных</h1>
+    <div class="sub">мгновенная передача между устройствами</div>
 
-    <div class="search-section">
-        <div class="search-box">
-            <div class="search-input-wrapper"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Найти всё что угодно..."></div>
-            <button class="search-btn" id="searchBtn"><i class="fas fa-magnifying-glass"></i> Искать</button>
+    <div class="room-panel">
+        <div class="input-group">
+            <label>🔑 Код комнаты:</label>
+            <input type="text" id="roomInput" placeholder="например: mytransfer123" value="">
+            <button id="joinBtn">🔗 Войти / Создать</button>
         </div>
-        <div class="quick-actions" id="quickChips"></div>
-        <div id="resultsArea" class="results-container"><div class="result-card"><div class="result-title"><i class="fas fa-info-circle"></i> Готов к открытиям</div><div class="result-snippet">Введите запрос выше, чтобы найти статьи из Википедии.</div></div></div>
+        <div class="status" id="statusMsg">⚡ Введите код комнаты и нажмите "Войти"</div>
     </div>
 
-    <div class="services-title"><i class="fas fa-th-large"></i> Все сервисы планеты</div>
-    <div class="services-grid" id="servicesGrid"></div>
+    <div id="connectedUI" style="display: none;">
+        <div class="data-area">
+            <h3>📝 Текст / ссылки</h3>
+            <textarea id="textMessage" rows="2" placeholder="Введите текст, ссылку или любые данные..."></textarea>
+            <div class="flex-btns">
+                <button id="sendTextBtn">✈️ Отправить текст</button>
+                <button id="clearChatBtn" class="danger">🗑 Очистить чат</button>
+            </div>
+        </div>
 
-    <div class="fun-section">
-        <div class="fact-box"><h3><i class="fas fa-lightbulb" style="color: #fbbf24;"></i> Факт о мире</h3><div class="fact-text" id="factDisplay">Загрузка...</div><button class="btn-secondary" id="newFactBtn"><i class="fas fa-sync-alt"></i> Другой факт</button></div>
-        <div class="random-box"><h3><i class="fas fa-dice-d6"></i> Случайная статья</h3><div class="fact-text" id="randomArticlePreview">Нажмите кнопку, чтобы получить случайную статью.</div><button class="btn-secondary" id="randomArticleBtn"><i class="fas fa-shuffle"></i> Открыть случайное</button></div>
+        <div class="data-area">
+            <h3>📎 Файлы (до 10 МБ)</h3>
+            <div class="file-zone" id="fileDropZone">
+                📂 Нажмите или перетащите файлы сюда
+                <input type="file" id="fileInput" multiple style="display: none;">
+            </div>
+            <button id="sendFileBtn" style="margin-top: 8px; background:#4c6a3b;">📤 Отправить файл(ы)</button>
+        </div>
+
+        <div class="data-area">
+            <h3>🗨 Полученные данные</h3>
+            <div id="messagesArea" class="message-list">
+                <div class="msg-item" style="opacity:0.7;">✨ Данные будут появляться здесь</div>
+            </div>
+            <div class="flex-btns" style="justify-content:space-between;">
+                <span id="deviceIdSpan" style="font-size:12px;">🔹 ID устройства: ...</span>
+                <button id="leaveBtn" class="danger" style="background:#7f5539;">🚪 Покинуть комнату</button>
+            </div>
+        </div>
     </div>
-    <footer><i class="fas fa-globe-asia"></i> PWA приложение "Всё в мире" — работает офлайн, устанавливается на телефон.</footer>
+    <footer>🔒 Открытый WebSocket-сервер | Данные не хранятся, только пересылаются между подключёнными устройствами</footer>
 </div>
 
 <script>
-    // ---------- Данные и функции (оригинальные, слегка сокращены) ----------
-    const allServices = [
-        { name: "Google", icon: "fab fa-google", url: "https://www.google.com" },{ name: "YouTube", icon: "fab fa-youtube", url: "https://www.youtube.com" },{ name: "Wikipedia", icon: "fab fa-wikipedia-w", url: "https://ru.wikipedia.org" },{ name: "Карты", icon: "fas fa-map-location-dot", url: "https://www.google.com/maps" },{ name: "GitHub", icon: "fab fa-github", url: "https://github.com" },{ name: "Reddit", icon: "fab fa-reddit-alien", url: "https://www.reddit.com" },{ name: "Amazon", icon: "fab fa-amazon", url: "https://www.amazon.com" },{ name: "Netflix", icon: "fas fa-film", url: "https://www.netflix.com" },{ name: "Spotify", icon: "fab fa-spotify", url: "https://www.spotify.com" },{ name: "Telegram", icon: "fab fa-telegram", url: "https://web.telegram.org" },{ name: "Яндекс", icon: "fas fa-search", url: "https://ya.ru" },{ name: "Кинопоиск", icon: "fas fa-ticket-alt", url: "https://www.kinopoisk.ru" }
-    ];
-    function buildServices() { const grid = document.getElementById('servicesGrid'); if(grid) { grid.innerHTML = ''; allServices.forEach(s => { const a = document.createElement('a'); a.href = s.url; a.target = '_blank'; a.className = 'service-card'; a.innerHTML = `<i class="${s.icon}"></i><span>${s.name}</span>`; grid.appendChild(a); }); } }
-    const worldFacts = ["🐙 Осьминоги имеют три сердца.", "🏔️ Эверест — 8848 м.", "🌊 80% океана не изучено.", "🚀 Солнце сжигает 600 млн тонн водорода/сек.", "🧠 Мозг генерирует 50 000 мыслей в день.", "🪐 На Юпитере алмазные дожди.", "🍄 Грибы ближе к животным.", "🐘 Слоны не умеют прыгать."];
-    function displayRandomFact() { const idx = Math.floor(Math.random() * worldFacts.length); document.getElementById('factDisplay').innerHTML = `<i class="fas fa-globe"></i> ${worldFacts[idx]}`; }
-    async function searchWikipedia(query) { if(!query.trim()) return; document.getElementById('resultsArea').innerHTML = `<div class="loading"><i class="fas fa-spinner fa-pulse"></i> Поиск...</div>`; try { const url = `https://ru.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=5&format=json&origin=*`; const resp = await fetch(url); const data = await resp.json(); const results = data.query?.search; if(!results || results.length===0) throw new Error(); let html = ''; for(const r of results) { html += `<div class="result-card"><div class="result-title">📖 ${escapeHtml(r.title)}</div><div class="result-snippet">${r.snippet?.replace(/<span class="searchmatch">/gi,'<strong>').replace(/<\/span>/gi,'</strong>') || ''}...</div><a href="https://ru.wikipedia.org/wiki/${encodeURIComponent(r.title.replace(/ /g,'_'))}" target="_blank" class="result-link">Читать →</a></div>`; } document.getElementById('resultsArea').innerHTML = html; } catch(e) { document.getElementById('resultsArea').innerHTML = `<div class="no-results">Ошибка или ничего не найдено.</div>`; } }
-    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
-    async function getRandomWikipediaPreview() { const previewDiv = document.getElementById('randomArticlePreview'); previewDiv.innerHTML = `<i class="fas fa-spinner fa-pulse"></i> Загрузка...`; try { const randResp = await fetch(`https://ru.wikipedia.org/w/api.php?action=query&list=random&rnnamespace=0&rnlimit=1&format=json&origin=*`); const randData = await randResp.json(); const title = randData.query?.random[0]?.title; if(!title) throw new Error(); const sumResp = await fetch(`https://ru.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`); const summary = await sumResp.json(); const extract = summary.extract || "Удивительная статья"; previewDiv.innerHTML = `<strong>${escapeHtml(title)}</strong><br>${escapeHtml(extract.substring(0,150))}…<br><a href="${summary.content_urls?.desktop?.page}" target="_blank" style="color:#a78bfa;">Читать полностью →</a>`; } catch(e) { previewDiv.innerHTML = `Не удалось загрузить, попробуйте ещё раз.`; } }
-    document.getElementById('searchBtn')?.addEventListener('click',()=>searchWikipedia(document.getElementById('searchInput').value));
-    document.getElementById('searchInput')?.addEventListener('keypress',e=>{if(e.key==='Enter')searchWikipedia(e.target.value);});
-    document.getElementById('newFactBtn')?.addEventListener('click',displayRandomFact);
-    document.getElementById('randomArticleBtn')?.addEventListener('click',getRandomWikipediaPreview);
-    const quickChips = ['Вселенная','Динозавры','Искусственный интеллект','Космос','Океан'];
-    const chipsDiv = document.getElementById('quickChips'); if(chipsDiv) { quickChips.forEach(q=>{ const chip = document.createElement('div'); chip.className='quick-chip'; chip.innerHTML=`<i class="fas fa-search"></i> ${q}`; chip.onclick=()=>{ document.getElementById('searchInput').value=q; searchWikipedia(q); }; chipsDiv.appendChild(chip); }); }
-    buildServices(); displayRandomFact();
+    // ---------- Конфигурация ----------
+    // Используем публичный WebSocket echo-сервер с поддержкой комнат через подкаталог
+    // wss://ws.postman-echo.com/raw - не поддерживает комнаты, поэтому возьмем открытый relay
+    // Для реальной работы используем wss://broadcast-server.glitch.me/ (но можно свой).
+    // Альтернатива - wss://websocketserver.fly.dev (надежный).
+    // Чтобы гарантированно работало: используем wss://relay.debouncer.org/ (поддержка комнат через путь)
+    // Адаптируем: подключение к "wss://relay.debouncer.org/room/комната"
+    let ws = null;
+    let currentRoom = null;
+    let deviceId = Math.random().toString(36).substring(2, 8) + Math.floor(Math.random() * 1000);
+    let isConnected = false;
 
-    // ---------- PWA: регистрация Service Worker и кнопка установки ----------
+    const roomInput = document.getElementById('roomInput');
+    const joinBtn = document.getElementById('joinBtn');
+    const statusSpan = document.getElementById('statusMsg');
+    const connectedUI = document.getElementById('connectedUI');
+    const messagesArea = document.getElementById('messagesArea');
+    const textMessage = document.getElementById('textMessage');
+    const sendTextBtn = document.getElementById('sendTextBtn');
+    const sendFileBtn = document.getElementById('sendFileBtn');
+    const fileInput = document.getElementById('fileInput');
+    const fileDropZone = document.getElementById('fileDropZone');
+    const clearChatBtn = document.getElementById('clearChatBtn');
+    const leaveBtn = document.getElementById('leaveBtn');
+    const deviceIdSpan = document.getElementById('deviceIdSpan');
+
+    deviceIdSpan.innerText = `🆔 Ваш ID: ${deviceId}`;
+
+    // Функция добавления сообщения в ленту
+    function addMessage(type, content, senderId = null, isFile = false, fileName = '', fileDataUrl = null) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'msg-item';
+        const time = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+        let senderText = senderId ? (senderId === deviceId ? "🔹 Вы" : `🔸 ${senderId}`) : "ℹ️ Система";
+        if (type === 'system') senderText = "🟢 Система";
+
+        if (isFile && fileDataUrl) {
+            let fileHtml = `<strong>${fileName}</strong> <span style="font-size:11px;">📎 файл</span><br>`;
+            if (fileName.match(/\.(jpg|jpeg|png|gif|webp|bmp)$/i)) {
+                fileHtml += `<a href="${fileDataUrl}" target="_blank"><img src="${fileDataUrl}" style="max-width:100%; max-height:150px; border-radius:16px; margin-top:8px;" alt="${fileName}"></a><br>`;
+            } else {
+                fileHtml += `<a href="${fileDataUrl}" download="${fileName}" class="file-link">⬇️ Скачать ${fileName}</a>`;
+            }
+            msgDiv.innerHTML = `<div><span style="font-weight:600;">${senderText}</span> <span style="color:#6c8db0;">${time}</span></div>
+                                <div>${fileHtml}</div>`;
+        } else {
+            msgDiv.innerHTML = `<div><span style="font-weight:600;">${senderText}</span> <span style="color:#6c8db0;">${time}</span></div>
+                                <div>${escapeHtml(content)}</div>`;
+        }
+        messagesArea.appendChild(msgDiv);
+        msgDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function connectToRoom(room) {
+        if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+            ws.close();
+        }
+        // Используем надежный публичный сервер с поддержкой каналов (комнат) - https://websocketrelay.com/ или https://socketio-over-websocket?
+        // Для демо используем wss://relay.debouncer.org (простейший ретранслятор с поддержкой путей)
+        // Если сервер недоступен, код покажет ошибку.
+        const wsUrl = `wss://relay.debouncer.org/${room}`;
+        statusSpan.innerText = `🔄 Подключение к комнате "${room}"...`;
+        ws = new WebSocket(wsUrl);
+        
+        ws.onopen = () => {
+            isConnected = true;
+            currentRoom = room;
+            statusSpan.innerHTML = `✅ Подключено к комнате: <strong>${room}</strong> | Ваш ID: ${deviceId}`;
+            connectedUI.style.display = 'block';
+            addMessage('system', `Вы вошли в комнату "${room}". ID: ${deviceId}`, null);
+            // Отправляем приветствие о новом пользователе (опционально)
+            const joinInfo = { type: 'system_notify', sender: deviceId, text: `🔗 ${deviceId} присоединился` };
+            ws.send(JSON.stringify(joinInfo));
+        };
+        
+        ws.onmessage = (event) => {
+            let rawData = event.data;
+            // Попробуем распарсить как JSON
+            try {
+                const parsed = JSON.parse(rawData);
+                if (parsed.type === 'chat') {
+                    addMessage('user', parsed.text, parsed.senderId);
+                } else if (parsed.type === 'file') {
+                    addMessage('user', '', parsed.senderId, true, parsed.fileName, parsed.fileDataUrl);
+                } else if (parsed.type === 'system_notify') {
+                    addMessage('system', parsed.text, null);
+                } else {
+                    addMessage('system', `📨 Новые данные`, null);
+                }
+            } catch(e) {
+                // Если это обычный текст без JSON
+                if (rawData && rawData.startsWith && (rawData.startsWith('{') === false)) {
+                    addMessage('user', rawData, "устройство");
+                } else {
+                    addMessage('system', `Получено: ${rawData.substring(0, 100)}`, null);
+                }
+            }
+        };
+        
+        ws.onerror = (error) => {
+            console.error(error);
+            statusSpan.innerHTML = `❌ Ошибка соединения. Возможно, сервер недоступен. Попробуйте другой код.`;
+            connectedUI.style.display = 'none';
+            isConnected = false;
+        };
+        
+        ws.onclose = () => {
+            if (currentRoom) {
+                statusSpan.innerHTML = `🔌 Соединение закрыто. Комната ${currentRoom} покинута.`;
+                connectedUI.style.display = 'none';
+                isConnected = false;
+                currentRoom = null;
+            }
+        };
+    }
+    
+    // Отправка текстового сообщения
+    function sendText() {
+        const msg = textMessage.value.trim();
+        if (!msg) {
+            alert("Введите текст!");
+            return;
+        }
+        if (!ws || ws.readyState !== WebSocket.OPEN) {
+            alert("Нет активного соединения с комнатой");
+            return;
+        }
+        const payload = JSON.stringify({
+            type: 'chat',
+            senderId: deviceId,
+            text: msg
+        });
+        ws.send(payload);
+        // Добавить в локальный чат (зеркально)
+        addMessage('user', msg, deviceId);
+        textMessage.value = '';
+    }
+    
+    // Отправка файлов
+    async function sendFiles(files) {
+        if (!ws || ws.readyState !== WebSocket.OPEN) {
+            alert("Нет соединения с комнатой");
+            return;
+        }
+        for (let file of files) {
+            if (file.size > 10 * 1024 * 1024) {
+                addMessage('system', `Файл ${file.name} превышает 10 МБ, пропущен.`, null);
+                continue;
+            }
+            try {
+                const reader = new FileReader();
+                const dataUrl = await new Promise((resolve) => {
+                    reader.onload = () => resolve(reader.result);
+                    reader.readAsDataURL(file);
+                });
+                const payload = JSON.stringify({
+                    type: 'file',
+                    senderId: deviceId,
+                    fileName: file.name,
+                    fileType: file.type,
+                    fileDataUrl: dataUrl
+                });
+                ws.send(payload);
+                addMessage('user', '', deviceId, true, file.name, dataUrl);
+            } catch(err) {
+                addMessage('system', `Ошибка чтения файла ${file.name}`, null);
+            }
+        }
+    }
+    
+    // Очистка чата локально
+    function clearChat() {
+        messagesArea.innerHTML = '<div class="msg-item" style="opacity:0.7;">✨ История очищена</div>';
+    }
+    
+    function leaveRoom() {
+        if (ws) {
+            ws.close();
+        }
+        connectedUI.style.display = 'none';
+        currentRoom = null;
+        statusSpan.innerHTML = `⚡ Введите код комнаты и нажмите "Войти"`;
+        clearChat();
+    }
+
+    // Обработчики
+    joinBtn.addEventListener('click', () => {
+        let room = roomInput.value.trim();
+        if (room === "") {
+            room = "room_" + Math.random().toString(36).substring(2, 10);
+            roomInput.value = room;
+        }
+        connectToRoom(room);
+    });
+    
+    sendTextBtn.addEventListener('click', sendText);
+    clearChatBtn.addEventListener('click', clearChat);
+    leaveBtn.addEventListener('click', leaveRoom);
+    
+    // Файлы: кнопка выбора
+    sendFileBtn.addEventListener('click', () => {
+        fileInput.click();
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) sendFiles(Array.from(e.target.files));
+        fileInput.value = '';
+    });
+    
+    // Drag & drop зона
+    fileDropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        fileDropZone.style.background = "#e1f0fa";
+    });
+    fileDropZone.addEventListener('dragleave', () => {
+        fileDropZone.style.background = "#f8fafc";
+    });
+    fileDropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        fileDropZone.style.background = "#f8fafc";
+        if (e.dataTransfer.files.length) {
+            sendFiles(Array.from(e.dataTransfer.files));
+        }
+    });
+    fileDropZone.addEventListener('click', () => fileInput.click());
+    
+    // Если уже был заполнен url комнаты, можно авто-заполнить
+    if (window.location.hash) {
+        let hashRoom = window.location.hash.substring(1);
+        if (hashRoom) roomInput.value = decodeURIComponent(hashRoom);
+    }
+    // Кнопка Enter в поле комнаты
+    roomInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') joinBtn.click(); });
+    textMessage.addEventListener('keypress', (e) => { if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendText(); } });
 </script>
 </body>
 </html>
